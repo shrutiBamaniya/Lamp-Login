@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Lamp Login form</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="click-hint" id="hint">💡 Click the lamp to blow the light</div>
+
+    <!-- Interactive Lamp -->
+    <div class="hanging-lamp" id="loginLamp">
+        <div class="lamp-cord"></div>
+        <div class="lamp-shade">
+            <span class="lamp-text">Login</span>
+        </div>
+        <div class="lamp-bulb"></div>
+    </div>
+
+    <!-- Login Interface Container -->
+    <div class="form-card">
+        <h2>Welcome </h2>
+        <form onsubmit="event.preventDefault();">
+            <div class="input-box">
+                <input type="text" id="user" placeholder=" " required autocomplete="off">
+                <label for="user">Username</label>
+            </div>
+
+            <div class="input-box">
+                <input type="password" id="pass" placeholder=" " required>
+                <label for="pass">Password</label>
+            </div>
+
+            <button type="submit" class="submit-btn">Sign In</button>
+        </form>
+    </div>
+
+    <!-- Link to external behavior script -->
+    <script src="script.js"></script>
+
+</body>
+</html>

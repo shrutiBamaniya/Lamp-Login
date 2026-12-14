@@ -1,0 +1,230 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    background-color: #0b0c10;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    overflow: hidden;
+    transition: background-color 0.4s ease;
+    position: relative;
+    padding-top: 40px;
+}
+
+/* Ambient glowing background cone when active */
+body.lamp-on {
+    background-color: #12131c;
+}
+
+body.lamp-on::before {
+    content: '';
+    position: absolute;
+    top: 155px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 550px;
+    height: 800px;
+    background: radial-gradient(circle at top, rgba(255, 220, 100, 0.22) 0%, rgba(255, 220, 100, 0.03) 50%, rgba(0,0,0,0) 70%);
+    pointer-events: none;
+    z-index: 1;
+    animation: lightBlowing 0.2s ease-out forwards;
+}
+
+/* Burst/Blowing light explosion animation */
+@keyframes lightBlowing {
+    0% { 
+        opacity: 0; 
+        transform: translateX(-50%) scaleX(0.3) scaleY(0.1);
+    }
+    50% {
+        opacity: 0.8;
+        transform: translateX(-50%) scaleX(1.1) scaleY(1.05);
+    }
+    100% { 
+        opacity: 1; 
+        transform: translateX(-50%) scaleX(1) scaleY(1);
+    }
+}
+
+/* Hanging Lamp Construction */
+.hanging-lamp {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    z-index: 10;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.lamp-cord {
+    width: 3px;
+    height: 60px;
+    background: linear-gradient(#111, #444);
+}
+
+.lamp-shade {
+    width: 130px;
+    height: 0;
+    border-bottom: 65px solid #1f2833;
+    border-left: 25px solid transparent;
+    border-right: 25px solid transparent;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    transition: border-bottom-color 0.3s ease;
+}
+
+.lamp-text {
+    color: #66fcf1;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    position: absolute;
+    bottom: -45px;
+    transition: color 0.3s ease;
+}
+
+.lamp-bulb {
+    width: 34px;
+    height: 34px;
+    background-color: #333;
+    border-radius: 50%;
+    margin-top: -5px;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 0 rgba(0,0,0,0);
+}
+
+/* Triggered active lamp styles */
+body.lamp-on .lamp-shade {
+    border-bottom-color: #ffc107;
+}
+body.lamp-on .lamp-text {
+    color: #111;
+}
+body.lamp-on .lamp-bulb {
+    background-color: #fff3c4;
+    box-shadow: 0 0 35px 15px rgba(255, 193, 7, 0.7);
+}
+
+/* Form Container hidden baseline */
+.form-card {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding: 35px 30px;
+    border-radius: 16px;
+    width: 340px;
+    opacity: 0;
+    transform: translateY(40px) scale(0.95);
+    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+    pointer-events: none;
+    z-index: 5;
+    margin-top: 50px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+}
+
+/* Reveal form when illuminated */
+body.lamp-on .form-card {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: all;
+    border-color: rgba(255, 193, 7, 0.15);
+    box-shadow: 0 15px 45px rgba(255, 193, 7, 0.04);
+}
+
+.form-card h2 {
+    color: #fff;
+    font-size: 22px;
+    font-weight: 500;
+    text-align: center;
+    margin-bottom: 25px;
+    letter-spacing: 0.5px;
+}
+
+.input-box {
+    position: relative;
+    margin-bottom: 22px;
+}
+
+.input-box input {
+    width: 100%;
+    padding: 12px 14px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 6px;
+    color: #fff;
+    font-size: 14px;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.input-box input:focus {
+    border-color: #ffc107;
+    background: rgba(255, 255, 255, 0.09);
+}
+
+.input-box label {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #888;
+    font-size: 14px;
+    pointer-events: none;
+    transition: all 0.25s ease;
+}
+
+/* Floating label mechanics */
+.input-box input:focus ~ label,
+.input-box input:not(:placeholder-shown) ~ label {
+    top: -9px;
+    left: 10px;
+    font-size: 11px;
+    color: #ffc107;
+    background: #151622;
+    padding: 0 5px;
+    border-radius: 3px;
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 12px;
+    background: #ffc107;
+    border: none;
+    border-radius: 6px;
+    color: #0b0c10;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.submit-btn:hover {
+    background: #ffe082;
+    transform: translateY(-1px);
+    box-shadow: 0 5px 15px rgba(255, 193, 7, 0.2);
+}
+
+.submit-btn:active {
+    transform: translateY(0);
+}
+
+/* Tooltip prompt indicator */
+.click-hint {
+    color: rgba(255, 255, 255, 0.3);
+    font-size: 20px;
+    margin-bottom: 15px;
+    letter-spacing: 0.5px;
+    pointer-events: none;
+}
